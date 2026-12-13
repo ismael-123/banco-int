@@ -108,7 +108,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 /* Pega aquí el Project URL y la Publishable key de TU proyecto Supabase.
    Nunca uses la clave service_role ni una clave secreta en este archivo. */
 const SUPABASE_URL = "https://tzyeunfibohpbdhyftxn.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = sb_publishable_rsdRL9y59BNLtjCttsCQjg_4p3LZyuE;
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_rsdRL9y59BNLtjCttsCQjg_4p3LZyuE";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PEGA_AQUI") && !SUPABASE_PUBLISHABLE_KEY.includes("PEGA_AQUI");
 const client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
 const $ = id => document.getElementById(id);
