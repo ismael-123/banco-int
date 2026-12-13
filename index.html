@@ -1,323 +1,208 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banco INT | Tu futuro financiero</title>
-    <style>
-        /* Estilos Generales y Paleta de Azules */
-        :root {
-            --azul-oscuro: #0a2540;
-            --azul-principal: #0056b3;
-            --azul-brillante: #007bff;
-            --azul-claro: #e6f2ff;
-            --blanco: #ffffff;
-            --gris-texto: #4a5568;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #f4f7fa;
-            color: var(--azul-oscuro);
-            line-height: 1.6;
-        }
-
-        /* Barra de Navegación */
-        header {
-            background-color: var(--azul-oscuro);
-            color: var(--blanco);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo span {
-            color: var(--azul-brillante);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 25px;
-        }
-
-        nav a {
-            color: var(--blanco);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--azul-brillante);
-        }
-
-        .btn-banca {
-            background-color: var(--azul-brillante);
-            color: var(--blanco);
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-banca:hover {
-            background-color: var(--azul-principal);
-        }
-
-        /* Sección Principal (Hero) */
-        .hero {
-            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-principal) 100%);
-            color: var(--blanco);
-            padding: 80px 5%;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 30px auto;
-            color: var(--azul-claro);
-        }
-
-        .btn-hero {
-            background-color: var(--blanco);
-            color: var(--azul-principal);
-            padding: 15px 30px;
-            border: none;
-            border-radius: 30px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn-hero:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Sección de Servicios */
-        .servicios {
-            padding: 60px 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .servicios h2 {
-            text-align: center;
-            font-size: 2.2rem;
-            margin-bottom: 40px;
-            color: var(--azul-oscuro);
-        }
-
-        .grid-servicios {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .tarjeta {
-            background: var(--blanco);
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 86, 179, 0.08);
-            border-top: 5px solid var(--azul-brillante);
-            transition: transform 0.3s;
-        }
-
-        .tarjeta:hover {
-            transform: translateY(-5px);
-        }
-
-        .tarjeta h3 {
-            color: var(--azul-principal);
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
-
-        .tarjeta p {
-            color: var(--gris-texto);
-        }
-
-        /* Modal de Inicio de Sesión */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 37, 64, 0.7);
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-        }
-
-        .modal-contenido {
-            background: var(--blanco);
-            padding: 30px;
-            border-radius: 10px;
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-            position: relative;
-        }
-
-        .cerrar {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--gris-texto);
-        }
-
-        .modal input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        /* Pie de página */
-        footer {
-            background-color: var(--azul-oscuro);
-            color: var(--azul-claro);
-            text-align: center;
-            padding: 25px 5%;
-            margin-top: 50px;
-        }
-
-        /* Diseño adaptable a celulares */
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-            }
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco INT | Tu futuro financiero</title>
+<style>
+:root{--azul-oscuro:#0a2540;--azul-principal:#0056b3;--azul-brillante:#007bff;--azul-claro:#e6f2ff;--blanco:#fff;--gris-texto:#4a5568}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{background:#f4f7fa;color:var(--azul-oscuro);line-height:1.6}
+header{background:var(--azul-oscuro);color:#fff;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 2px 10px #0002;position:sticky;top:0;z-index:10}
+.logo{font-size:1.8rem;font-weight:bold;letter-spacing:1px}.logo span{color:var(--azul-brillante)}
+nav ul{list-style:none;display:flex;gap:25px}nav a{color:#fff;text-decoration:none;font-weight:500}nav a:hover{color:var(--azul-brillante)}
+button{cursor:pointer;border:0;border-radius:6px;font-weight:bold;padding:11px 18px}
+.btn-banca{background:var(--azul-brillante);color:#fff}.btn-banca:hover{background:var(--azul-principal)}
+.btn-hero{background:#fff;color:var(--azul-principal);padding:15px 30px;border-radius:30px;font-size:1.05rem}
+.hero{background:linear-gradient(135deg,var(--azul-oscuro),var(--azul-principal));color:#fff;padding:80px 5%;text-align:center}
+.hero h1{font-size:3rem;margin-bottom:20px}.hero p{font-size:1.2rem;max-width:700px;margin:0 auto 30px;color:var(--azul-claro)}
+.servicios{padding:60px 5%;max-width:1200px;margin:auto}.servicios h2{text-align:center;font-size:2.2rem;margin-bottom:40px}
+.grid-servicios{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.tarjeta{background:#fff;padding:28px;border-radius:10px;box-shadow:0 4px 15px #0056b314;border-top:5px solid var(--azul-brillante)}
+.tarjeta h3{color:var(--azul-principal);margin-bottom:12px}.tarjeta p{color:var(--gris-texto)}
+footer{background:var(--azul-oscuro);color:var(--azul-claro);text-align:center;padding:25px 5%;margin-top:50px}
+.modal{display:none;position:fixed;inset:0;background:#0a2540b3;justify-content:center;align-items:center;z-index:30;padding:15px;overflow:auto}
+.modal-contenido{background:#fff;padding:28px;border-radius:12px;width:100%;max-width:440px;text-align:left;position:relative;margin:auto}
+.cerrar{position:absolute;top:10px;right:17px;font-size:1.7rem;cursor:pointer;color:#4a5568}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd4df;border-radius:6px;font-size:1rem}
+label{font-weight:600;font-size:.92rem}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1;background:#e6f2ff;color:#0056b3}.tabs button.active{background:#0056b3;color:#fff}
+.notice{background:#fff7df;border:1px solid #f0d88a;padding:11px;border-radius:7px;font-size:.88rem;margin:12px 0;color:#5d4b16}
+.msg{margin:12px 0;padding:10px;border-radius:6px;display:none;white-space:pre-wrap}.msg.error{display:block;background:#ffe8e8;color:#9a2020}.msg.ok{display:block;background:#e6f7ec;color:#176534}
+.hidden{display:none!important}.panel{max-width:1100px;margin:35px auto;padding:0 18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.box{background:#fff;padding:22px;border-radius:10px;box-shadow:0 3px 14px #0a254012}
+.balance{font-size:2rem;color:var(--azul-principal);font-weight:700;margin:8px 0}.muted{color:var(--gris-texto);font-size:.9rem}
+.section-title{color:var(--azul-principal);margin-bottom:12px}.action-form{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5eaf0}th{color:var(--azul-principal)}
+.small-link{background:none;color:var(--azul-principal);padding:4px;text-decoration:underline}
+@media(max-width:768px){nav ul{display:none}.hero h1{font-size:2.2rem}.panel{margin:22px auto}.modal-contenido{padding:23px}}
+</style>
 </head>
 <body>
+<header>
+ <div class="logo">🏦 BANCO <span>INT</span></div>
+ <nav><ul><li><a href="#inicio">Inicio</a></li><li><a href="#servicios">Cuentas</a></li><li><a href="#servicios">Tarjetas</a></li><li><a href="#ayuda">Ayuda</a></li></ul></nav>
+ <button class="btn-banca" id="openAuth">Banca en Línea</button>
+</header>
+<section class="hero" id="inicio">
+ <h1>Bienvenido a Banco INT</h1>
+ <p>Innovación, seguridad y confianza al alcance de tus manos. Administra tu cuenta de demostración de forma sencilla.</p>
+ <button class="btn-hero" id="openRegister">Abre tu cuenta hoy</button>
+</section>
+<section class="servicios" id="servicios">
+ <h2>Nuestros Servicios</h2>
+ <div class="grid-servicios">
+  <div class="tarjeta"><h3>💳 Tarjetas INT</h3><p>Solicita una tarjeta de demostración desde tu cuenta y consulta el estado de tu solicitud.</p></div>
+  <div class="tarjeta"><h3>💰 Cuentas</h3><p>Consulta tu saldo ficticio, número de cuenta y movimientos en un solo lugar.</p></div>
+  <div class="tarjeta"><h3>🔁 Transferencias</h3><p>Envía fondos de prueba a otras cuentas registradas en Banco INT.</p></div>
+  <div class="tarjeta" id="ayuda"><h3>☎️ Ayuda y contacto</h3><p>Envía una consulta al equipo de demostración desde tu banca en línea.</p></div>
+ </div>
+</section>
 
-    <!-- Encabezado -->
-    <header>
-        <div class="logo">
-            🏦 BANCO <span>INT</span>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#servicios">Cuentas</a></li>
-                <li><a href="#servicios">Tarjetas</a></li>
-                <li><a href="#servicios">Préstamos</a></li>
-            </ul>
-        </nav>
-        <button class="btn-banca" onclick="abrirModal()">Banca en Línea</button>
-    </header>
+<div class="modal" id="authModal">
+ <div class="modal-contenido">
+  <span class="cerrar" id="closeAuth">&times;</span>
+  <h2 style="color:#0056b3">Banco INT en Línea</h2>
+  <p class="muted">Acceso seguro a tu cuenta de demostración.</p>
+  <div class="tabs"><button id="loginTab" class="active" type="button">Iniciar sesión</button><button id="registerTab" type="button">Crear cuenta</button><button id="codeTab" type="button">Confirmar código</button></div>
+  <div id="loginForm">
+   <label>Correo electrónico</label><input id="loginEmail" type="email" autocomplete="username" placeholder="tucorreo@ejemplo.com">
+   <label>Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+   <label style="font-weight:400"><input id="remember" type="checkbox" checked style="width:auto;margin-right:7px">Recordar mi sesión en este dispositivo</label>
+   <button class="btn-banca" id="loginBtn" style="width:100%">Ingresar</button>
+   <button class="small-link" id="forgotBtn" type="button">¿Olvidaste tu contraseña?</button>
+  </div>
+  <div id="registerForm" class="hidden">
+   <label>Nombre completo</label><input id="regName" autocomplete="name" placeholder="Tu nombre">
+   <label>Correo electrónico</label><input id="regEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+   <label>Contraseña (mínimo 8 caracteres)</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="Crea una contraseña">
+   <button class="btn-banca" id="registerBtn" style="width:100%">Registrarme y enviar código</button>
+  </div>
+  <div id="verifyForm" class="hidden">
+   <label>Correo electrónico</label><input id="verifyEmail" type="email" placeholder="El correo con el que te registraste">
+   <label>Código de confirmación</label><input id="verifyCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Código recibido por correo">
+   <button class="btn-banca" id="verifyBtn" style="width:100%">Confirmar cuenta</button>
+  </div>
+  <div id="authMsg" class="msg"></div>
+  <div class="notice">Banco INT es una simulación. No deposites dinero real ni uses contraseñas que tengas en otros servicios.</div>
+ </div>
+</div>
 
-    <!-- Banner Principal -->
-    <section class="hero" id="inicio">
-        <h1>Bienvenido a Banco INT</h1>
-        <p>Innovación, seguridad y confianza internacional al alcance de tus manos. Administra tu dinero de forma rápida y sin complicaciones.</p>
-        <button class="btn-hero" onclick="abrirModal()">Abre tu cuenta hoy</button>
-    </section>
+<main id="dashboard" class="panel hidden">
+ <div class="panel-head"><div><h1>Mi cuenta INT</h1><p class="muted" id="welcomeText"></p></div><button id="logoutBtn" class="btn-banca">Cerrar sesión</button></div>
+ <div class="panel-grid">
+  <div class="box"><h3 class="section-title">Saldo disponible</h3><div class="balance" id="balance">RD$0.00</div><p class="muted">Saldo ficticio de demostración</p></div>
+  <div class="box"><h3 class="section-title">Mi número de cuenta</h3><div id="accountNumber" style="font-size:1.35rem;font-weight:700">Cargando...</div><p class="muted">Compártelo para recibir transferencias de prueba.</p></div>
+ </div>
+ <div class="panel-grid" style="margin-top:18px">
+  <div class="box"><h3 class="section-title">Enviar transferencia</h3><form id="transferForm" class="action-form"><label>Número de cuenta destino</label><input id="recipientAccount" required placeholder="Cuenta de otra persona"><label>Monto (RD$)</label><input id="transferAmount" type="number" min="0.01" step="0.01" required placeholder="Ej. 250"><button class="btn-banca" style="width:100%">Enviar transferencia</button></form><div id="transferMsg" class="msg"></div></div>
+  <div class="box"><h3 class="section-title">Solicitar tarjeta</h3><form id="cardForm"><label>Tipo de tarjeta</label><select id="cardType"><option>INT Azul</option><option>INT Clásica</option><option>INT Virtual</option></select><label>Nombre que aparecerá en la tarjeta</label><input id="cardName" required maxlength="60" placeholder="Tu nombre"><button class="btn-banca" style="width:100%">Enviar solicitud</button></form><div id="cardMsg" class="msg"></div></div>
+  <div class="box"><h3 class="section-title">Ayuda y contacto</h3><form id="supportForm"><label>Asunto</label><input id="supportSubject" required maxlength="100" placeholder="¿En qué podemos ayudarte?"><label>Mensaje</label><textarea id="supportMessage" required maxlength="1000" rows="3" placeholder="Escribe tu consulta"></textarea><button class="btn-banca" style="width:100%">Enviar consulta</button></form><div id="supportMsg" class="msg"></div></div>
+ </div>
+ <div class="box" style="margin-top:18px;overflow-x:auto"><h3 class="section-title">Historial de movimientos</h3><div id="history"><p class="muted">Cargando movimientos...</p></div></div>
+ <p class="notice">Todas las cantidades y operaciones de esta página son ficticias y solo funcionan dentro de la demostración Banco INT.</p>
+</main>
+<footer><p>&copy; 2026 Banco INT. Proyecto de demostración independiente; no es una entidad bancaria real.</p></footer>
 
-    <!-- Sección de Productos -->
-    <section class="servicios" id="servicios">
-        <h2>Nuestros Servicios Financieros</h2>
-        <div class="grid-servicios">
-            <div class="tarjeta">
-                <h3>💳 Tarjetas INT Azul</h3>
-                <p>Disfruta de compras internacionales sin comisiones ocultas, cashback en tus establecimientos favoritos y máxima seguridad digital.</p>
-            </div>
-            <div class="tarjeta">
-                <h3>💰 Cuentas de Ahorro</h3>
-                <p>Haz crecer tu dinero con nuestras tasas de interés competitivas y disponibilidad inmediata las 24 horas del día.</p>
-            </div>
-            <div class="tarjeta">
-                <h3>🏠 Préstamos Personales</h3>
-                <p>Aprobación en minutos para que cumplas tus metas, viajes o proyectos con cuotas flexibles adaptadas a ti.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Ventana Emergente (Login) -->
-    <div class="modal" id="modalLogin">
-        <div class="modal-contenido">
-            <span class="cerrar" onclick="cerrarModal()">&times;</span>
-            <h2 style="color: #0056b3; margin-bottom: 15px;">Banco INT en Línea</h2>
-            <p style="margin-bottom: 15px; font-size: 0.9rem;">Ingresa tus credenciales para continuar</p>
-            <input type="text" placeholder="Usuario o Correo" id="usuario">
-            <input type="password" placeholder="Contraseña" id="password">
-            <button class="btn-banca" style="width: 100%; margin-top: 10px;" onclick="iniciarSesion()">Ingresar</button>
-        </div>
-    </div>
-
-    <!-- Pie de Página -->
-    <footer>
-        <p>&copy; 2026 Banco INT. Todos los derechos reservados. | Seguridad Bancaria Certificada.</p>
-    </footer>
-
-    <!-- Lógica JavaScript -->
-    <script>
-        const modal = document.getElementById('modalLogin');
-
-        function abrirModal() {
-            modal.style.display = 'flex';
-        }
-
-        function cerrarModal() {
-            modal.style.display = 'none';
-        }
-
-        function iniciarSesion() {
-            const user = document.getElementById('usuario').value;
-            if(user === "") {
-                alert("Por favor, ingresa tu usuario.");
-            } else {
-                alert("¡Bienvenido a Banco INT, " + user + "!");
-                cerrarModal();
-            }
-        }
-
-        // Cerrar modal si se hace clic fuera de la caja
-        window.onclick = function(event) {
-            if (event.target == modal) {
-                cerrarModal();
-            }
-        }
-    </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Pega aquí el Project URL y la Publishable key de TU proyecto Supabase.
+   Nunca uses la clave service_role ni una clave secreta en este archivo. */
+const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PEGA_AQUI") && !SUPABASE_PUBLISHABLE_KEY.includes("PEGA_AQUI");
+const client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
+const $ = id => document.getElementById(id);
+const modal = $("authModal");
+let currentUser = null;
+function showMsg(id,text,type="ok"){const el=$(id);el.textContent=text;el.className="msg "+type}
+function clearMsg(id){const el=$(id);el.textContent="";el.className="msg"}
+function openAuth(tab="login"){modal.style.display="flex";switchTab(tab)}
+function closeAuth(){modal.style.display="none"}
+function switchTab(tab){
+ $("loginForm").classList.toggle("hidden",tab!=="login");$("registerForm").classList.toggle("hidden",tab!=="register");$("verifyForm").classList.toggle("hidden",tab!=="verify");
+ ["login","register","code"].forEach(t=>$((t==="login"?"loginTab":t==="register"?"registerTab":"codeTab")).classList.toggle("active",tab===t));
+ clearMsg("authMsg");
+}
+function ready(){if(!client){showMsg("authMsg","Falta configurar Supabase. Debes colocar tu Project URL y Publishable key en el código.","error");return false}return true}
+function money(n){return new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP"}).format(Number(n)||0)}
+$("openAuth").onclick=()=>openAuth("login");$("openRegister").onclick=()=>openAuth("register");$("closeAuth").onclick=closeAuth;
+$("loginTab").onclick=()=>switchTab("login");$("registerTab").onclick=()=>switchTab("register");$("codeTab").onclick=()=>switchTab("verify");
+modal.addEventListener("click",e=>{if(e.target===modal)closeAuth()});
+$("registerBtn").onclick=async()=>{
+ if(!ready())return;
+ const name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
+ if(!name||!email||password.length<8){showMsg("authMsg","Completa todos los campos. La contraseña debe tener al menos 8 caracteres.","error");return}
+ const b=$("registerBtn");b.disabled=true;b.textContent="Enviando...";
+ const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name}}});
+ b.disabled=false;b.textContent="Registrarme y enviar código";
+ if(error){showMsg("authMsg",error.message,"error");return}
+ $("verifyEmail").value=email;switchTab("verify");
+ showMsg("authMsg",data.session?"Registro realizado. Tu cuenta ya está confirmada.":"Te enviamos un código al correo. Revisa también la carpeta de spam.","ok");
+};
+$("verifyBtn").onclick=async()=>{
+ if(!ready())return;const email=$("verifyEmail").value.trim(),token=$("verifyCode").value.trim();
+ if(!email||!token){showMsg("authMsg","Escribe tu correo y el código recibido.","error");return}
+ const {error}=await client.auth.verifyOtp({email,token,type:"signup"});
+ if(error){showMsg("authMsg",error.message,"error");return}
+ showMsg("authMsg","Correo confirmado. Ya puedes iniciar sesión.","ok");switchTab("login");$("loginEmail").value=email;
+};
+$("loginBtn").onclick=async()=>{
+ if(!ready())return;const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ if(!email||!password){showMsg("authMsg","Escribe tu correo y contraseña.","error");return}
+ const b=$("loginBtn");b.disabled=true;b.textContent="Ingresando...";
+ const {data,error}=await client.auth.signInWithPassword({email,password});
+ b.disabled=false;b.textContent="Ingresar";
+ if(error){showMsg("authMsg",error.message,"error");return}
+ closeAuth();await loadDashboard(data.user);
+};
+$("forgotBtn").onclick=async()=>{
+ if(!ready())return;const email=$("loginEmail").value.trim();if(!email){showMsg("authMsg","Escribe tu correo en el campo de correo y vuelve a pulsar aquí.","error");return}
+ const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+ showMsg("authMsg",error?error.message:"Si el correo está registrado, recibirás instrucciones para restablecer tu contraseña.","ok");
+};
+$("logoutBtn").onclick=async()=>{await client.auth.signOut();currentUser=null;$("dashboard").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"})};
+async function loadDashboard(user){
+ currentUser=user;$("dashboard").classList.remove("hidden");$("welcomeText").textContent="Bienvenido, "+(user.user_metadata?.full_name||user.email);
+ const {data:account,error}=await client.from("accounts").select("account_number,balance").eq("user_id",user.id).maybeSingle();
+ if(error||!account){$("accountNumber").textContent="No disponible";$("balance").textContent="—";showMsg("transferMsg","No pudimos cargar tu cuenta. Comprueba que ejecutaste el SQL de configuración.","error");}
+ else{$("accountNumber").textContent=account.account_number;$("balance").textContent=money(account.balance)}
+ await loadHistory();window.scrollTo({top:$("dashboard").offsetTop-70,behavior:"smooth"});
+}
+async function loadHistory(){
+ const {data,error}=await client.from("transfers").select("id,sender_id,recipient_id,amount,created_at").order("created_at",{ascending:false}).limit(20);
+ if(error){$("history").textContent="No se pudo cargar el historial.";return}
+ if(!data?.length){$("history").innerHTML='<p class="muted">Todavía no tienes movimientos.</p>';return}
+ const rows=data.map(t=>{const sent=t.sender_id===currentUser.id;return '<tr><td>'+new Date(t.created_at).toLocaleString("es-DO")+'</td><td>'+(sent?"Transferencia enviada":"Transferencia recibida")+'</td><td>'+(sent?"− ":"+ ")+money(t.amount)+'</td></tr>'}).join("");
+ $("history").innerHTML='<table><thead><tr><th>Fecha</th><th>Movimiento</th><th>Monto</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+$("transferForm").onsubmit=async e=>{
+ e.preventDefault();if(!ready()||!currentUser)return;
+ const recipient=$("recipientAccount").value.trim(),amount=Number($("transferAmount").value);
+ if(!recipient||!Number.isFinite(amount)||amount<=0){showMsg("transferMsg","Revisa el número de cuenta y el monto.","error");return}
+ const b=e.submitter;b.disabled=true;b.textContent="Procesando...";
+ const {error}=await client.rpc("make_transfer",{p_recipient_account:recipient,p_amount:amount});
+ b.disabled=false;b.textContent="Enviar transferencia";
+ if(error){showMsg("transferMsg",error.message,"error");return}
+ showMsg("transferMsg","Transferencia de demostración realizada correctamente.","ok");$("transferForm").reset();await loadDashboard(currentUser);
+};
+$("cardForm").onsubmit=async e=>{
+ e.preventDefault();if(!currentUser)return;const b=e.submitter;b.disabled=true;
+ const {error}=await client.from("card_requests").insert({user_id:currentUser.id,card_type:$("cardType").value,name_on_card:$("cardName").value.trim()});
+ b.disabled=false;if(error){showMsg("cardMsg",error.message,"error");return}
+ showMsg("cardMsg","Tu solicitud de tarjeta quedó registrada.","ok");$("cardForm").reset();
+};
+$("supportForm").onsubmit=async e=>{
+ e.preventDefault();if(!currentUser)return;const b=e.submitter;b.disabled=true;
+ const {error}=await client.from("support_requests").insert({user_id:currentUser.id,subject:$("supportSubject").value.trim(),message:$("supportMessage").value.trim()});
+ b.disabled=false;if(error){showMsg("supportMsg",error.message,"error");return}
+ showMsg("supportMsg","Tu consulta quedó registrada. Esta demostración no cuenta con atención bancaria real.","ok");$("supportForm").reset();
+};
+(async()=>{
+ if(!configured)return;
+ const {data:{session}}=await client.auth.getSession();
+ if(session?.user)await loadDashboard(session.user);
+ client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("dashboard").classList.add("hidden")}});
+})();
+</script>
 </body>
 </html>
